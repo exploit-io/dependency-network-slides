@@ -42,7 +42,7 @@ const SECTION_START_SLIDE: Record<'overview' | 'method' | 'results' | 'insights'
 export default function App() {
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [direction, setDirection] = useState<number>(1);
-  const [lang, setLang] = useState<Lang>('en');
+  const [lang, setLang] = useState<Lang>('fa');
   const [isDark, setIsDark] = useState<boolean>(false);
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [showOverview, setShowOverview] = useState<boolean>(false);
