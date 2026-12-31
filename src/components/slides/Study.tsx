@@ -25,22 +25,22 @@ export function Cover({ lang, onStart }: { lang: Lang; onStart: () => void }) {
 
 export function FileMetrics({ lang }: { lang: Lang }) {
   const fa = lang === 'fa';
-  const [view, setView] = useState<View>('local');
+  const [view, setView] = useState<View>('global');
   const views = [
     {
       id: 'code',
-      title: fa ? 'خود کد' : 'Code',
-      text: fa ? 'فایل Orders شامل ۸۰ خط کد است.' : 'File size is one code metric. Orders has 80 lines.',
+      title: fa ? 'گره · یک فایل' : 'Node · One file',
+      text: fa ? 'فایل Orders شامل ۸۰ خط کد است. اندازه و پیچیدگی از معیارهای کد هستند.' : 'Orders has 80 lines. Size and complexity describe the code inside a file.',
     },
     {
       id: 'local',
-      title: fa ? 'شبکهٔ محلی' : 'Local network',
-      text: fa ? 'فایل Orders چهار همسایه دارد. دو فایل آن را صدا می‌زنند و خودش دو فایل دیگر را فراخوانی می‌کند.' : 'Two files call Orders. It calls two others. That gives it four neighbors.',
+      title: fa ? 'یال · وابستگی جهت‌دار' : 'Edge · Directed dependency',
+      text: fa ? 'فایل Web تابعی از Orders را فراخوانی می‌کند. مقاله وابستگی داده را هم در نظر گرفت.' : 'Web calls Orders. The study also linked files when one used data from another.',
     },
     {
       id: 'global',
-      title: fa ? 'شبکهٔ سراسری' : 'Global network',
-      text: fa ? 'هر مسیر از Web یا App به Bank یا Store از فایل Orders می‌گذرد.' : 'Every path from Web or App to Bank or Store passes through Orders.',
+      title: fa ? 'گراف · یک نسخه از پروژه' : 'Graph · One release',
+      text: fa ? 'مثال ما ۷ گره و ۶ یال دارد. در جدول ۳، نسخهٔ ۵٫۱٫۰ پروژهٔ ActiveMQ دارای ۱٬۹۴۳ ماژول و ۹٬۶۴۰ یال است.' : 'Our example has 7 nodes and 6 calls. ActiveMQ 5.1.0 had 1,943 modules and 9,640 edges (Table 3).',
     },
   ] as const;
   return (

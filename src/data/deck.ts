@@ -19,7 +19,7 @@ export const UI_STRINGS = {
     fa: 'پیش‌بینی خطای نرم‌افزار',
   },
   sections: {
-    overview: { en: 'Context', fa: 'مقدمه' },
+    overview: { en: 'Dependency networks', fa: 'شبکه‌های وابستگی' },
     method: { en: 'Study design', fa: 'روش پژوهش' },
     results: { en: 'Findings', fa: 'نتایج' },
     insights: { en: 'Takeaways', fa: 'جمع‌بندی' },
@@ -65,18 +65,54 @@ export const SLIDES_META: SlideMeta[] = [
   },
   {
     id: 2, section: 'overview',
-    shortTitle: { en: 'Code and network metrics', fa: 'معیارهای کد و شبکه' },
+    shortTitle: { en: 'Directed graph', fa: 'گراف جهت‌دار' },
     title: {
-      en: 'What can we learn about one file?',
-      fa: 'از یک فایل چه می‌توان فهمید؟',
+      en: 'How does source code become a graph?',
+      fa: 'چگونه از کد، گراف می‌سازیم؟',
     },
     speakerNotes: {
-      en: 'Each node represents a file. The study used both calls and data dependencies. This example shows calls only. The authors measured 54 code properties and 64 network properties, split into 40 local (ego) and 24 global metrics. A central position alone does not tell us whether a file has defects.',
-      fa: 'هر گره یک فایل است. مقاله هم فراخوانی و هم وابستگی داده را بررسی کرد. این مثال فقط فراخوانی‌ها را نشان می‌دهد. پژوهشگران ۵۴ معیار کد و ۶۴ معیار شبکه شامل ۴۰ معیار محلی و ۲۴ معیار سراسری را سنجیدند. موقعیت مرکزی فایل به‌تنهایی نشانهٔ وجود خطا نیست.',
+      en: 'For each release, the authors used Understand to extract file dependencies and UCINET to calculate network metrics. In a graph G = (V, E), V is the set of files and E is the set of dependencies. In this call-only example, an edge starts at the caller. Repeated calls between the same two files in the same direction count once. The study also included data dependencies.',
+      fa: 'پژوهشگران برای هر نسخه با ابزار Understand وابستگی فایل‌ها را استخراج کردند و با UCINET معیارهای شبکه را محاسبه کردند. در گراف G، مجموعهٔ V فایل‌ها و مجموعهٔ E وابستگی‌هاست. در مثال ما یال از فایل فراخوان شروع می‌شود و فراخوانی‌های تکراری در یک جهت فقط یک یال می‌سازند. در پژوهش وابستگی داده هم در نظر گرفته شد.',
     },
   },
   {
-    id: 3, section: 'method',
+    id: 3, section: 'overview',
+    shortTitle: { en: 'Ego network', fa: 'شبکهٔ خودمحور' },
+    title: {
+      en: 'How connected are the neighbors of Orders?',
+      fa: 'همسایه‌های Orders چقدر به هم متصل‌اند؟',
+    },
+    speakerNotes: {
+      en: 'Web and App call Orders, giving it in-degree two. Orders calls Billing and Stock, giving it out-degree two. The paper examines incoming, outgoing and combined neighborhoods. For this example, take all four neighbors and keep edge directions. Each can call three others. The direct Web call to Billing fills one of twelve possible links, raising neighbor density from zero to 8.3%. The degrees of Orders stay fixed.',
+      fa: 'دو فایل Web و App فایل Orders را فراخوانی می‌کنند، پس درجهٔ ورودی آن دو است. Orders نیز Billing و Stock را فراخوانی می‌کند، پس درجهٔ خروجی آن دو است. مقاله همسایگی ورودی، خروجی و ترکیب هر دو را بررسی کرد. در این مثال هر چهار همسایه را با حفظ جهت یال‌ها در نظر می‌گیریم. با فراخوانی مستقیم Billing از Web، یکی از ۱۲ یال ممکن ایجاد می‌شود. چگالی از صفر به ۸٫۳ درصد می‌رسد و درجه‌های Orders تغییر نمی‌کنند.',
+    },
+  },
+  {
+    id: 4, section: 'overview',
+    shortTitle: { en: 'Betweenness centrality', fa: 'مرکزیت بینابینی' },
+    title: {
+      en: 'One shortcut changes betweenness',
+      fa: 'یک میان‌بُر چگونه بینابینی را تغییر می‌دهد؟',
+    },
+    speakerNotes: {
+      en: 'For each reachable ordered pair excluding Orders, divide the number of shortest paths through Orders by the total number of shortest paths for that pair. Sum these fractions without normalization. Here each reachable pair has one shortest path. Two sources times four targets gives eight. The shortcut removes two contributions. This illustrates brokerage across a gap between neighbors. High betweenness alone does not establish that a file is defective.',
+      fa: 'برای هر جفت مرتب که بینشان مسیر هست و هیچ‌کدام Orders نیستند، تعداد کوتاه‌ترین مسیرهای عبوری از Orders را بر کل کوتاه‌ترین مسیرهای آن جفت تقسیم می‌کنیم. جمع این سهم‌ها بینابینی خام است. در مثال ما برای هر جفتِ قابل دسترس فقط یک کوتاه‌ترین مسیر داریم. دو مبدأ و چهار مقصد، هشت سهم می‌سازند. میان‌بُر دو سهم را حذف می‌کند. این مثال نقش واسطه‌ای گره را نشان می‌دهد. بینابینی بالا به‌تنهایی دلیل وجود خطا نیست.',
+    },
+  },
+  {
+    id: 5, section: 'method',
+    shortTitle: { en: 'Six metric families', fa: 'شش گروه معیار' },
+    title: {
+      en: 'Which metrics went into each model?',
+      fa: 'ورودی هر مدل چه معیارهایی بود؟',
+    },
+    speakerNotes: {
+      en: 'Each file becomes one row of model inputs. The 40 ego metrics include two-step reach, which describes access within two links. The 24 global metrics include closeness, based on shortest-path distances, and measures of structural holes, gaps between otherwise disconnected contacts. Table 2 groups both sets as social network analysis (SNA) metrics. SM adds all code metrics. COM filters redundant predictors using VIF = 1 / (1 - R²), where the other metrics predict each feature. The 17 common metrics apply across projects. The retained set can vary within projects.',
+      fa: 'هر فایل یک ردیف از ورودی مدل است. از ۴۰ معیار محلی، دسترسی دوگامی نشان می‌دهد در حداکثر دو گام به چه گره‌هایی می‌رسیم. از ۲۴ معیار سراسری، نزدیکی به فاصلهٔ کوتاه‌ترین مسیرها مربوط است. معیارهای حفرهٔ ساختاری شکاف بین همسایه‌های نامتصل را می‌سنجند. در جدول ۲، ترکیب دو گروه را معیارهای تحلیل شبکهٔ اجتماعی یا SNA نامیده‌اند. با افزودن معیارهای کد، SM به دست می‌آید. برای COM، هر ویژگی را با بقیه پیش‌بینی می‌کنند و با ضریب تورم واریانس ویژگی‌های هم‌خط را کنار می‌گذارند. ۱۷ معیار بین همهٔ پروژه‌ها مشترک بود. تعداد معیارهای باقی‌مانده درون هر پروژه می‌تواند متفاوت باشد.',
+    },
+  },
+  {
+    id: 6, section: 'method',
     shortTitle: { en: 'Prediction tasks', fa: 'هدف‌های پیش‌بینی' },
     title: {
       en: 'Three questions a reviewer might ask',
@@ -88,19 +124,19 @@ export const SLIDES_META: SlideMeta[] = [
     },
   },
   {
-    id: 4, section: 'method',
+    id: 7, section: 'method',
     shortTitle: { en: 'Training data', fa: 'داده‌های آموزش' },
     title: {
       en: 'Where did the training data come from?',
       fa: 'مدل با چه داده‌هایی آموزش دید؟',
     },
     speakerNotes: {
-      en: 'The authors tested all three tasks in each setting, giving nine comparisons. They trained on a sample from the same release, on all earlier studied releases of that project, or on the latest studied release of another project. They repeated sampling 100 times. The first release has no predecessor, so only 21 releases qualify for cross-version tests.',
-      fa: 'پژوهشگران هر سه هدف را در سه حالت آزمودند و به ۹ مقایسه رسیدند. آموزش با نمونه‌ای از همان نسخه، همهٔ نسخه‌های پیشینِ بررسی‌شده از همان پروژه یا آخرین نسخهٔ بررسی‌شده از پروژه‌ای دیگر انجام شد. نمونه‌گیری ۱۰۰ بار تکرار شد. با کنار گذاشتن اولین نسخهٔ هر پروژه، ۲۱ نسخه برای آزمون بین‌نسخه‌ای باقی ماند.',
+      en: 'The authors tested all three tasks in each setting, giving nine comparisons. They trained on a sample from the same release, on all earlier studied releases of that project, or on the latest studied release of another project. They used 100 bootstrap samples. Random forests handled same-release and cross-version tests. Across projects, they log-transformed features and used Bayesian ridge for counts and Gaussian naive Bayes for classification and ranking. The first release has no predecessor, so only 21 releases qualify for cross-version tests.',
+      fa: 'پژوهشگران هر سه هدف را در سه حالت آزمودند و به ۹ مقایسه رسیدند. آموزش با نمونه‌ای از همان نسخه، همهٔ نسخه‌های پیشینِ بررسی‌شده از همان پروژه یا آخرین نسخهٔ بررسی‌شده از پروژه‌ای دیگر انجام شد. نمونه‌گیری بوت‌استرپ ۱۰۰ بار تکرار شد. درون پروژه از جنگل تصادفی استفاده کردند. بین پروژه‌ها پس از تبدیل لگاریتمی، برای شمارش از رگرسیون ریج بیزی و برای دسته‌بندی و رتبه‌بندی از بیز سادهٔ گاوسی استفاده کردند. با کنار گذاشتن اولین نسخهٔ هر پروژه، ۲۱ نسخه برای آزمون بین‌نسخه‌ای باقی ماند.',
     },
   },
   {
-    id: 5, section: 'results',
+    id: 8, section: 'results',
     shortTitle: { en: 'Main finding', fa: 'نتیجهٔ اصلی' },
     title: {
       en: 'Network metrics helped in 5 of 9 comparisons',
@@ -112,19 +148,19 @@ export const SLIDES_META: SlideMeta[] = [
     },
   },
   {
-    id: 6, section: 'results',
+    id: 9, section: 'results',
     shortTitle: { en: 'Review priority', fa: 'اولویت بازبینی' },
     title: {
       en: 'Which network view helped most often?',
       fa: 'کدام دید شبکه بیشتر به رتبه‌بندی کمک کرد؟',
     },
     speakerNotes: {
-      en: 'Cost-effectiveness rewards finding more defects after reading fewer lines. Each bar counts datasets where a network model beat code alone on this measure with a statistically significant effect of at least medium size. Both views together led within a release, local metrics across releases and global metrics across projects. The same dataset can count toward several bars.',
-      fa: 'در سنجش کارایی بازبینی، کشف خطاهای بیشتر با خواندن خطوط کمتر امتیاز بالاتری دارد. هر میله تعداد مجموعه‌داده‌هایی را نشان می‌دهد که مدل شبکه در آن‌ها با اختلاف معنادار و اندازهٔ اثر دست‌کم متوسط از مدل کد بهتر بود. در همان نسخه هر دو دید با هم، بین نسخه‌ها دید محلی و بین پروژه‌ها دید سراسری بیشترین موارد بهبود را داشتند. یک مجموعه‌داده می‌تواند در چند میله شمرده شود.',
+      en: 'CE compares the area under the defect discovery curve with random and optimal rankings. ER measures the relative reduction in lines inspected at equal recall. Bars count datasets with a corrected Wilcoxon p-value below 0.05 and an absolute Cliff’s delta of at least 0.33. Across projects, global metrics beat code alone on 10 of 30 datasets for CE and 16 for ER. Counts can overlap across bars. Table 8 also uses overall ranks, so the longest bar alone does not determine the preferred model.',
+      fa: 'در شاخص CE مساحت زیر منحنی کشف خطا با رتبه‌بندی تصادفی و بهینه مقایسه می‌شود. شاخص ER کاهش نسبی خطوط خوانده‌شده برای کشف نسبت یکسانی از خطاها را می‌سنجد. میله‌ها مواردی را می‌شمارند که مقدار احتمال اصلاح‌شدهٔ آزمون ویلکاکسون کمتر از ۰٫۰۵ و قدر مطلق دلتای کلیف دست‌کم ۰٫۳۳ بوده است. بین پروژه‌ها، معیارهای سراسری در ۱۰ مجموعه از ۳۰ مجموعه برای CE و در ۱۶ مجموعه برای ER بهتر از کد بودند. یک مجموعه می‌تواند در چند میله شمرده شود. در جدول ۸ رتبهٔ کلی هم لحاظ شده است.',
     },
   },
   {
-    id: 7, section: 'insights',
+    id: 10, section: 'insights',
     shortTitle: { en: 'Practical takeaway', fa: 'پیشنهاد عملی' },
     title: {
       en: 'How should a team use these results?',

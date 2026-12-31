@@ -5,22 +5,22 @@ import { PRESENTATION_META } from '../../data/transcriptData';
 
 type Props = { lang: Lang };
 
-// Table 4, effort-aware CE. Each count compares one network family against code alone.
+// Table 4, effort-aware CE. ER is reported separately in the same table. Each count compares one network family against code alone.
 const settings = [
   {
     label: { en: 'Same release', fa: 'همان نسخه' },
     training: { en: 'Other files in ActiveMQ 5.1.0', fa: 'فایل‌های دیگر از ActiveMQ 5.1.0' },
-    wins: [19, 18, 21], total: 30,
+    CE: [19, 18, 21], ER: [18, 15, 21], total: 30,
   },
   {
     label: { en: 'Earlier releases', fa: 'نسخه‌های قبلی' },
     training: { en: 'Earlier versions of the same project (ActiveMQ 5.0.0)', fa: 'نسخه‌های قبلی همین پروژه (ActiveMQ 5.0.0)' },
-    wins: [8, 6, 5], total: 21,
+    CE: [8, 6, 5], ER: [10, 7, 6], total: 21,
   },
   {
     label: { en: 'Another project', fa: 'پروژه‌ای دیگر' },
     training: { en: 'Latest studied release of another project (Camel 2.11.0)', fa: 'آخرین نسخهٔ بررسی‌شده از پروژه‌ای دیگر (Camel 2.11.0)' },
-    wins: [1, 10, 2], total: 30,
+    CE: [1, 10, 2], ER: [14, 16, 12], total: 30,
   },
 ];
 
@@ -48,8 +48,8 @@ export function Training({ lang }: Props) {
         </tbody>
       </table>
       <p className="source">{fa
-        ? 'مثال بر اساس جدول ۳ و بخش ۴٫۲٫۲ · در حالت اول، فایل‌های آموزش و آزمون جدا هستند.'
-        : 'Example from Table 3 and §4.2.2 · In the same release, training and test files are kept separate.'}</p>
+        ? 'جدول ۳ و بخش ۴٫۲ · ۱۰۰ نمونهٔ بوت‌استرپ. درون پروژه از جنگل تصادفی و بین پروژه‌ها از مدل‌های بیزی استفاده شد.'
+        : 'Table 3 and §4.2 · 100 bootstrap samples. Random forests within a project, Bayesian models across projects.'}</p>
     </>
   );
 }
@@ -97,20 +97,35 @@ export function MainResult({ lang }: Props) {
 export function ReviewChart({ lang }: Props) {
   const fa = lang === 'fa';
   const [active, setActive] = useState(0);
-  const { wins, total } = settings[active];
+  const [measure, setMeasure] = useState<'CE' | 'ER'>('CE');
+  const { total } = settings[active];
+  const wins = settings[active][measure];
+  const measures = {
+    CE: fa ? 'کارایی بازبینی (CE)' : 'Cost-effectiveness (CE)',
+    ER: fa ? 'کاهش تلاش (ER)' : 'Effort reduction (ER)',
+  };
   const names = fa ? ['محلی', 'سراسری', 'هر دو با هم'] : ['Local', 'Global', 'Local + global'];
   return (
     <>
-      <p className="lead">{fa
-        ? 'معیار کارایی بازبینی به یافتن خطاهای بیشتر با خواندن خطوط کمتر امتیاز می‌دهد.'
-        : 'A ranking scores better when reviewers find more defects after reading fewer lines.'}</p>
-      <div className="switcher" role="group" aria-label={fa ? 'منبع آموزش' : 'Training source'}>
-        {settings.map(({ label }, i) => (
-          <button key={label.en} aria-pressed={active === i} onClick={() => setActive(i)}>{label[lang]}</button>
-        ))}
+      <div className="chart-controls">
+        <div className="switcher" role="group" aria-label={fa ? 'منبع آموزش' : 'Training source'}>
+          {settings.map(({ label }, i) => (
+            <button key={label.en} aria-pressed={active === i} onClick={() => setActive(i)}>{label[lang]}</button>
+          ))}
+        </div>
+        <div className="switcher" role="group" aria-label={fa ? 'شاخص ارزیابی' : 'Evaluation measure'}>
+          {(['CE', 'ER'] as const).map(id => (
+            <button key={id} aria-pressed={measure === id} onClick={() => setMeasure(id)}>{measures[id]}</button>
+          ))}
+        </div>
       </div>
       <figure className="comparison" aria-live="polite">
-        <figcaption>{fa ? 'تعداد مجموعه‌داده‌هایی که مدل شبکه از مدل «فقط کد» بهتر بود' : 'Datasets where network metrics beat code alone on review cost-effectiveness'}</figcaption>
+        <p className="measure-definition">{measure === 'CE'
+          ? (fa ? 'کارایی بازبینی کل منحنیِ درصد خطاهای کشف‌شده بر حسب درصد خطوط خوانده‌شده را می‌سنجد.'
+            : 'CE measures how early the ranking reveals defects across the full range of lines reviewed.')
+          : (fa ? 'کاهش تلاش سهم خطوطی است که برای کشف همان نسبت از خطاها در مقایسه با بازبینی تصادفی کمتر می‌خوانیم.'
+            : 'ER measures the fraction of lines saved compared with random review at the same defect recall.')}</p>
+        <figcaption>{fa ? 'تعداد مجموعه‌داده‌هایی که مدل شبکه از مدل «فقط کد» بهتر بود' : 'Datasets where network metrics beat code alone'}</figcaption>
         {wins.map((n, i) => (
           <div className="bar" key={i}>
             <span>{names[i]}</span>
@@ -122,8 +137,8 @@ export function ReviewChart({ lang }: Props) {
         ))}
       </figure>
       <p className="source">{fa
-        ? 'جدول ۴ · فقط تفاوت‌های معنادار با اندازهٔ اثر دست‌کم متوسط در شاخص کارایی بازبینی شمرده شده‌اند.'
-        : 'Table 4 · Cost-effectiveness (CE). Counts include only statistically significant gains with at least a medium effect.'}</p>
+        ? 'جدول ۴ · فقط بهبودهای معنادار با اندازهٔ اثر دست‌کم متوسط شمرده شده‌اند.'
+        : 'Table 4 · Only statistically significant gains with at least a medium effect count.'}</p>
     </>
   );
 }

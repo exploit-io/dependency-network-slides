@@ -18,9 +18,10 @@ import {
 import { Lang, SLIDES_META, UI_STRINGS } from './data/deck';
 import { TranscriptModal } from './components/TranscriptModal';
 import { Cover, FileMetrics, Tasks } from './components/slides/Study';
+import { EgoNetwork, Betweenness, MetricFamilies } from './components/slides/Networks';
 import { Training, MainResult, ReviewChart, Takeaway } from './components/slides/Findings';
 
-const slides = [Cover, FileMetrics, Tasks, Training, MainResult, ReviewChart, Takeaway];
+const slides = [Cover, FileMetrics, EgoNetwork, Betweenness, MetricFamilies, Tasks, Training, MainResult, ReviewChart, Takeaway];
 
 export default function App() {
   const [slideIndex, setSlideIndex] = useState<number>(0);
@@ -220,7 +221,7 @@ export default function App() {
       </header>
 
       {/* Main Slide Canvas */}
-      <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 overflow-x-hidden">
+      <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 py-2.5 sm:py-6 overflow-x-hidden">
         {/* Animated Slide Body */}
         <div className="flex-1 flex flex-col justify-center">
           <AnimatePresence mode="wait" initial={false}>
@@ -423,7 +424,7 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 {SLIDES_META.map((slide, idx) => {
                   const active = idx === slideIndex;
                   return (

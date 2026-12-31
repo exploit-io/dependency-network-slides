@@ -19,8 +19,8 @@ export const PRESENTATION_META = {
     fa: 'لینا گونگ، گوپی کریشنان راجبهادر، احمد ای. حسن، شوجوان جیانگ — نشریه IEEE TSE (۲۰۲۱)',
   },
   totalDuration: {
-    en: 'About 4 minutes',
-    fa: 'حدود ۴ دقیقه',
+    en: 'About 7 minutes',
+    fa: 'حدود ۷ دقیقه',
   },
 };
 
@@ -33,6 +33,21 @@ const prompts = [
   {
     duration: { en: '0:40', fa: '۰:۴۰' },
     demoCue: { en: 'Select each view and follow the highlighted calls.', fa: 'هر دید را انتخاب کنید و فراخوانی‌های مشخص‌شده را دنبال کنید.' },
+    transition: { en: 'How many links connect the neighbors?', fa: 'چند یال بین همسایه‌ها وجود دارد؟' },
+  },
+  {
+    duration: { en: '0:50', fa: '۰:۵۰' },
+    demoCue: { en: 'Add the call from Web to Billing and compare the density.', fa: 'فراخوانی مستقیم Billing از Web را اضافه کنید و چگالی را مقایسه کنید.' },
+    transition: { en: 'Can a file lose influence while keeping the same neighbors?', fa: 'آیا نقش یک فایل بدون تغییر همسایه‌هایش تغییر می‌کند؟' },
+  },
+  {
+    duration: { en: '1:00', fa: '۱:۰۰' },
+    demoCue: { en: 'Trace the shortest route from Web to Bank before and after the shortcut.', fa: 'کوتاه‌ترین مسیر Web به Bank را قبل و بعد از میان‌بُر دنبال کنید.' },
+    transition: { en: 'How do we turn these measurements into model inputs?', fa: 'چگونه این اندازه‌ها را به ورودی مدل تبدیل کنیم؟' },
+  },
+  {
+    duration: { en: '1:00', fa: '۱:۰۰' },
+    demoCue: { en: 'Compare the 64 network metrics with the full set of 118.', fa: '۶۴ معیار شبکه را با مجموعهٔ کامل ۱۱۸ معیاری مقایسه کنید.' },
     transition: { en: 'What should the model predict?', fa: 'مدل باید چه چیزی را پیش‌بینی کند؟' },
   },
   {
@@ -52,7 +67,7 @@ const prompts = [
   },
   {
     duration: { en: '0:45', fa: '۰:۴۵' },
-    demoCue: { en: 'Switch between settings and compare the longest bars.', fa: 'حالت‌ها را تغییر دهید و بلندترین میله‌ها را مقایسه کنید.' },
+    demoCue: { en: 'Select another project, then compare CE and ER.', fa: 'حالت پروژه‌ای دیگر را انتخاب و شاخص‌های CE و ER را مقایسه کنید.' },
     transition: { en: 'How would we test this on our own project?', fa: 'این روش را در پروژهٔ خودمان چطور بیازماییم؟' },
   },
   {
