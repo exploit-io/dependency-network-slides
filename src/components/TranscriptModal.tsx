@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Download, Loader2, X } from 'lucide-react';
-import { Lang } from '../data/presentationData';
+import { Lang } from '../data/deck';
 import { PRESENTATION_META, SLIDE_TRANSCRIPTS } from '../data/transcriptData';
 import { downloadTranscriptPdf, TranscriptPdfMode } from '../utils/exportTranscriptPdf';
 
@@ -129,11 +129,11 @@ export function TranscriptModal({ lang, onClose, onJumpToSlide }: TranscriptModa
               {(pdfMode === 'en' || pdfMode === 'both') && (
                 <div dir="ltr" className="space-y-2 text-start">
                   <div className="text-xs text-sky-700 dark:text-sky-400 font-medium">
-                    Interactive Cue: {item.demoCue.en}
+                    Presenter cue · {item.demoCue.en}
                   </div>
                   <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{item.script.en}</p>
                   <div className="text-xs italic text-slate-500 dark:text-slate-400">
-                    Transition: {item.transition.en}
+                    Discussion · {item.transition.en}
                   </div>
                 </div>
               )}
@@ -143,11 +143,11 @@ export function TranscriptModal({ lang, onClose, onJumpToSlide }: TranscriptModa
               {(pdfMode === 'fa' || pdfMode === 'both') && (
                 <div dir="rtl" className="space-y-2 text-start font-[Vazirmatn,sans-serif]">
                   <div className="text-xs text-sky-700 dark:text-sky-400 font-medium">
-                    راهنمای تعامل زنده: {item.demoCue.fa}
+                    راهنمای ارائه · {item.demoCue.fa}
                   </div>
                   <p className="text-sm text-slate-700 dark:text-slate-200 leading-loose">{item.script.fa}</p>
                   <div className="text-xs text-slate-500 dark:text-slate-400">
-                    گذار به اسلاید بعد: {item.transition.fa}
+                    بحث · {item.transition.fa}
                   </div>
                 </div>
               )}

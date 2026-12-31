@@ -39,7 +39,7 @@ function exportEnglishVectorPdf(): void {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
   doc.setTextColor(2, 132, 199);
-  doc.text(`Presentation Transcript (10 Slides)  |  ${PRESENTATION_META.totalDuration.en}`, marginX, y);
+  doc.text(`Presentation Transcript (${SLIDE_TRANSCRIPTS.length} slides)  |  ${PRESENTATION_META.totalDuration.en}`, marginX, y);
   y += 5;
 
   doc.setDrawColor(203, 213, 225);
@@ -49,9 +49,11 @@ function exportEnglishVectorPdf(): void {
 
   // Slide Sections
   for (const item of SLIDE_TRANSCRIPTS) {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
     const scriptLines = doc.splitTextToSize(item.script.en, contentW);
-    const cueLines = doc.splitTextToSize(`Interactive Cue: ${item.demoCue.en}`, contentW - 6);
-    const transLines = doc.splitTextToSize(`Transition: ${item.transition.en}`, contentW);
+    const cueLines = doc.splitTextToSize(`Presenter cue · ${item.demoCue.en}`, contentW - 6);
+    const transLines = doc.splitTextToSize(`Discussion · ${item.transition.en}`, contentW);
 
     const estimatedBlock = 14 + cueLines.length * 4.4 + 6 + scriptLines.length * 4.8 + 4 + transLines.length * 4.4 + 9;
     ensureSpace(Math.min(estimatedBlock, 120));
@@ -240,7 +242,7 @@ async function exportShapedCanvasPdf(mode: 'fa' | 'both'): Promise<void> {
       rtl: true,
       lineHeight: 28,
     });
-    drawTextLines(`متن کامل ارائه (۱۰ اسلاید)  ·  ${PRESENTATION_META.totalDuration.fa}`, {
+    drawTextLines(`متن کامل ارائه (${SLIDE_TRANSCRIPTS.length.toLocaleString('fa-IR')} اسلاید)  ·  ${PRESENTATION_META.totalDuration.fa}`, {
       font: '600 18px Vazirmatn, sans-serif',
       color: '#0284C7',
       rtl: true,
@@ -280,7 +282,7 @@ async function exportShapedCanvasPdf(mode: 'fa' | 'both'): Promise<void> {
 
   // Render Each Slide Transcript
   for (const item of SLIDE_TRANSCRIPTS) {
-    ensureSpace(mode === 'both' ? 320 : 230);
+    ensureSpace(mode === 'both' ? 690 : 420);
 
     // Slide Heading Bar
     const { ctx } = page;
@@ -317,7 +319,7 @@ async function exportShapedCanvasPdf(mode: 'fa' | 'both'): Promise<void> {
 
     if (mode === 'both') {
       // English Section
-      drawTextLines(`Interactive Cue: ${item.demoCue.en}`, {
+      drawTextLines(`Presenter cue · ${item.demoCue.en}`, {
         font: '600 16px "Plus Jakarta Sans", sans-serif',
         color: '#0369A1',
         rtl: false,
@@ -331,7 +333,7 @@ async function exportShapedCanvasPdf(mode: 'fa' | 'both'): Promise<void> {
         lineHeight: 28,
       });
       y += 6;
-      drawTextLines(`Transition: ${item.transition.en}`, {
+      drawTextLines(`Discussion · ${item.transition.en}`, {
         font: 'italic 16px "Plus Jakarta Sans", sans-serif',
         color: '#475569',
         rtl: false,
@@ -358,7 +360,7 @@ async function exportShapedCanvasPdf(mode: 'fa' | 'both'): Promise<void> {
     }
 
     // Persian Section
-    drawTextLines(`راهنمای تعامل زنده: ${item.demoCue.fa}`, {
+    drawTextLines(`راهنمای ارائه · ${item.demoCue.fa}`, {
       font: '600 17px Vazirmatn, sans-serif',
       color: '#0369A1',
       rtl: true,
@@ -372,7 +374,7 @@ async function exportShapedCanvasPdf(mode: 'fa' | 'both'): Promise<void> {
       lineHeight: 34,
     });
     y += 6;
-    drawTextLines(`جمله گذار به اسلاید بعد: ${item.transition.fa}`, {
+    drawTextLines(`بحث · ${item.transition.fa}`, {
       font: '500 17px Vazirmatn, sans-serif',
       color: '#475569',
       rtl: true,

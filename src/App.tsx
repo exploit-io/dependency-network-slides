@@ -15,29 +15,12 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { Lang, SLIDES_META, UI_STRINGS } from './data/presentationData';
+import { Lang, SLIDES_META, UI_STRINGS } from './data/deck';
 import { TranscriptModal } from './components/TranscriptModal';
-import {
-  Slide1Cover,
-  Slide2Motivation,
-  Slide3Anatomy,
-  Slide4StudyDesign,
-  Slide5RQ1,
-} from './components/slides/SlidesPart1';
-import {
-  Slide6RQ2,
-  Slide7RQ3,
-  Slide8Paradox,
-  Slide9Implications,
-  Slide10Conclusions,
-} from './components/slides/SlidesPart2';
+import { Cover, FileMetrics, Tasks } from './components/slides/Study';
+import { Training, MainResult, ReviewChart, Takeaway } from './components/slides/Findings';
 
-const SECTION_START_SLIDE: Record<'overview' | 'method' | 'results' | 'insights', number> = {
-  overview: 0,
-  method: 2,
-  results: 4,
-  insights: 7,
-};
+const slides = [Cover, FileMetrics, Tasks, Training, MainResult, ReviewChart, Takeaway];
 
 export default function App() {
   const [slideIndex, setSlideIndex] = useState<number>(0);
@@ -167,32 +150,10 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isFa, nextSlide, prevSlide, showOverview, showTranscript, toggleLanguage]);
 
-  const renderSlide = () => {
-    switch (slideIndex) {
-      case 0:
-        return <Slide1Cover lang={lang} onStart={nextSlide} />;
-      case 1:
-        return <Slide2Motivation lang={lang} />;
-      case 2:
-        return <Slide3Anatomy lang={lang} />;
-      case 3:
-        return <Slide4StudyDesign lang={lang} />;
-      case 4:
-        return <Slide5RQ1 lang={lang} />;
-      case 5:
-        return <Slide6RQ2 lang={lang} />;
-      case 6:
-        return <Slide7RQ3 lang={lang} />;
-      case 7:
-        return <Slide8Paradox lang={lang} />;
-      case 8:
-        return <Slide9Implications lang={lang} />;
-      case 9:
-        return <Slide10Conclusions lang={lang} />;
-      default:
-        return null;
-    }
-  };
+  const Slide = slides[slideIndex];
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slideIndex]);
 
   const slideOffset = isFa ? -direction * 28 : direction * 28;
 
@@ -200,28 +161,28 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Top Bar — Strict 3-Zone Contract */}
       <header className="sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
           {/* Zone 1: Single-line Brand Title */}
           <button
             type="button"
             onClick={() => goToSlide(0)}
-            className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-700 dark:hover:text-sky-400 transition-colors"
+            className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
           >
             {UI_STRINGS.brand[lang]}
           </button>
 
           {/* Zone 2: 4 Clean Single-Line Section Jump Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Presentation sections">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium" aria-label="Presentation sections">
             {(['overview', 'method', 'results', 'insights'] as const).map((sec) => {
               const active = currentMeta.section === sec;
               return (
                 <button
                   key={sec}
                   type="button"
-                  onClick={() => goToSlide(SECTION_START_SLIDE[sec])}
+                  onClick={() => goToSlide(SLIDES_META.findIndex(slide => slide.section === sec))}
                   className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'border-sky-600 dark:border-sky-400 text-slate-900 dark:text-white'
+                      ? 'border-teal-600 dark:border-teal-400 text-slate-900 dark:text-white'
                       : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -245,7 +206,7 @@ export default function App() {
               ) : (
                 <Download className="w-3.5 h-3.5" />
               )}
-              <span>
+              <span className="hidden sm:inline">
                 {isDownloading ? UI_STRINGS.controls.downloading[lang] : UI_STRINGS.controls.downloadZip[lang]}
               </span>
             </button>
@@ -260,39 +221,23 @@ export default function App() {
 
       {/* Main Slide Canvas */}
       <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 overflow-x-hidden">
-        {/* Slide Header (Slides 2..10) */}
-        {slideIndex > 0 && (
-          <div className="mb-4 sm:mb-5 flex flex-wrap items-baseline justify-between gap-3">
-            <div className="space-y-1">
-              <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <span className="font-mono-data font-semibold text-sky-700 dark:text-sky-400 tabular-nums">
-                  {String(currentMeta.id).padStart(2, '0')} / {totalSlides}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{UI_STRINGS.sections[currentMeta.section][lang]}</span>
-                <span aria-hidden="true">·</span>
-                <span>{currentMeta.shortTitle[lang]}</span>
-              </div>
-              <h2 className="font-display text-xl sm:text-2xl lg:text-[1.75rem] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
-                {currentMeta.title[lang]}
-              </h2>
-            </div>
-          </div>
-        )}
-
         {/* Animated Slide Body */}
-        <div className="flex-1 flex flex-col min-h-[480px]">
+        <div className="flex-1 flex flex-col justify-center">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`${slideIndex}-${lang}`}
+            <motion.article
+              key={slideIndex}
               initial={{ opacity: 0, x: slideOffset }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -slideOffset }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="flex-1 flex flex-col"
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="slide"
             >
-              {renderSlide()}
-            </motion.div>
+              {/* Slide Header (Slides 2..10) — now follows deck length */}
+              {slideIndex > 0 && (
+                <h2 className="font-display">{currentMeta.title[lang]}</h2>
+              )}
+              <Slide lang={lang} onStart={nextSlide} />
+            </motion.article>
           </AnimatePresence>
         </div>
 
@@ -307,7 +252,7 @@ export default function App() {
               className="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-xs font-semibold text-sky-700 dark:text-sky-400">
+                <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">
                   {UI_STRINGS.controls.notes[lang]} · {currentMeta.shortTitle[lang]}
                 </span>
                 <button
@@ -329,10 +274,10 @@ export default function App() {
 
       {/* Bottom Presentation Control Bar */}
       <footer className="sticky bottom-0 z-20 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-1 sm:gap-4">
           {/* Slide Progress Strip */}
           <div className="flex items-center gap-3">
-            <span className="font-mono-data text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums whitespace-nowrap">
+            <span dir="ltr" className="font-mono-data text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums whitespace-nowrap">
               {String(slideIndex + 1).padStart(2, '0')} / {totalSlides}
             </span>
             <div className="hidden sm:flex items-center gap-1" role="tablist" aria-label="Slide selector">
@@ -345,7 +290,7 @@ export default function App() {
                   aria-label={`Slide ${s.id}: ${s.shortTitle[lang]}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     idx === slideIndex
-                      ? 'w-6 bg-sky-600 dark:bg-sky-400'
+                      ? 'w-6 bg-teal-600 dark:bg-teal-400'
                       : idx < slideIndex
                       ? 'w-2.5 bg-slate-400 dark:bg-slate-600 hover:bg-slate-500'
                       : 'w-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-400'
@@ -364,15 +309,15 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isFa ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-              <span>{UI_STRINGS.controls.prev[lang]}</span>
+              <span className="sr-only md:not-sr-only">{UI_STRINGS.controls.prev[lang]}</span>
             </button>
             <button
               type="button"
               onClick={nextSlide}
               disabled={slideIndex === totalSlides - 1}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-600 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold hover:bg-sky-700 dark:hover:bg-sky-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 dark:bg-teal-400 text-white dark:text-slate-950 text-xs font-semibold hover:bg-teal-700 dark:hover:bg-teal-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>{UI_STRINGS.controls.next[lang]}</span>
+              <span className="sr-only md:not-sr-only">{UI_STRINGS.controls.next[lang]}</span>
               {isFa ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>
           </div>
@@ -386,7 +331,7 @@ export default function App() {
               aria-label="Toggle language between English and Persian"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>{lang === 'en' ? 'فارسی' : 'English'}</span>
+              <span className="hidden sm:inline">{lang === 'en' ? 'فارسی' : 'English'}</span>
             </button>
             <button
               type="button"
@@ -402,7 +347,7 @@ export default function App() {
               onClick={() => setShowNotes((v) => !v)}
               className={`p-2 rounded-lg transition-colors cursor-pointer ${
                 showNotes
-                  ? 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300'
+                  ? 'bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800'
               }`}
               title={UI_STRINGS.controls.notes[lang]}
@@ -478,7 +423,7 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {SLIDES_META.map((slide, idx) => {
                   const active = idx === slideIndex;
                   return (
@@ -491,12 +436,12 @@ export default function App() {
                       }}
                       className={`p-3.5 rounded-lg border text-start flex flex-col justify-between gap-2 transition-colors cursor-pointer ${
                         active
-                          ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/50 ring-1 ring-sky-500'
+                          ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/50 ring-1 ring-teal-500'
                           : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 hover:border-slate-400 dark:hover:border-slate-600'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs font-mono-data text-slate-500 dark:text-slate-400">
-                        <span className="font-bold text-sky-700 dark:text-sky-400">
+                        <span className="font-bold text-teal-700 dark:text-teal-400">
                           {String(slide.id).padStart(2, '0')}
                         </span>
                         <span>{UI_STRINGS.sections[slide.section][lang]}</span>

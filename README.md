@@ -1,6 +1,10 @@
 # 🧠 Dependency Network Metrics in Software Defect Prediction — Interactive Bilingual Slides
 
-🎓 Interactive 10-slide academic presentation (English & Persian / RTL) based on **Gong et al., IEEE Transactions on Software Engineering (2021)** (*"Revisiting the Impact of Dependency Network Metrics on Software Defect Prediction"*).
+🎓 Interactive 7-slide academic presentation (English & Persian / RTL) based on **Gong et al., IEEE Transactions on Software Engineering (2021)** (*"Revisiting the Impact of Dependency Network Metrics on Software Defect Prediction"*).
+
+The slides follow one illustrative file through its dependencies, then compare three prediction tasks in three training settings. [Gong et al.](https://doi.org/10.1109/TSE.2021.3131950) found that network metrics helped in five of nine comparisons, including review prioritization in all three settings.
+
+The summary adapts Table 8. The interactive chart uses the cost-effectiveness counts in Table 4. Each bar counts datasets where a network model outperformed code alone with a statistically significant effect of at least medium size. The sample call graph and file lengths are fictional.
 
 ## 🔗 Links
 
@@ -13,7 +17,7 @@
 - 🌐 Bilingual English / Persian (فارسی) with automatic RTL support
 - 🎛️ Keyboard-driven classroom navigation
 - 🗒️ Presenter notes drawer
-- 🗺️ 10-slide overview grid
+- 🗺️ 7-slide overview grid
 - 📄 Slide-by-slide transcript modal with PDF export
 - 🌙 Light / dark theme and fullscreen mode
 - 🕸️ Interactive dependency-network visuals
@@ -25,7 +29,7 @@
 | `←` / `→` or `Space` | ⬅️➡️ Navigate slides |
 | `L` | 🌐 Switch instantly between English and Persian (فارسی) |
 | `N` | 🗒️ Toggle Speaker Notes |
-| `O` | 🗺️ Open 10-slide Overview Grid |
+| `O` | 🗺️ Open 7-slide Overview Grid |
 | `T` | 📄 Open Transcript & PDF Export |
 | `Esc` | ✖️ Close open overlays |
 
