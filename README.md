@@ -1,10 +1,14 @@
 # 🧠 Dependency Network Metrics in Software Defect Prediction — Interactive Bilingual Slides
 
-🎓 Interactive 10-slide academic presentation (English & Persian / RTL) based on **Gong et al., IEEE Transactions on Software Engineering (2021)** (*"Revisiting the Impact of Dependency Network Metrics on Software Defect Prediction"*).
+🎓 Interactive 15-slide academic presentation (English & Persian / RTL) based on **Gong et al., IEEE Transactions on Software Engineering (2021)** (*"Revisiting the Impact of Dependency Network Metrics on Software Defect Prediction"*).
 
-The slides model file dependencies as a directed graph. Add a direct call from Web to Billing to see how the neighbor density and raw betweenness of Orders change while its degree stays fixed. The deck then compares six metric families across three prediction tasks and three training settings. [Gong et al.](https://doi.org/10.1109/TSE.2021.3131950) found that network metrics helped in five of nine comparisons, including review prioritization in all three settings.
+Slides 1–4 introduce the review budget, research questions and prior studies. Slides 5–7 compare code, ego and global network metrics and the two ways of combining them. On slide 6, remove the direct call from Web to Billing and watch the density and raw betweenness change while the degree of Orders stays fixed.
 
-The summary adapts Table 8. The interactive chart uses the cost-effectiveness (CE) and effort reduction (ER) counts in Table 4. Each bar counts datasets where a network model outperformed code alone with a statistically significant effect of at least medium size. The sample call graph and file lengths are fictional.
+Slides 8–13 cover prediction tasks, training contexts, all 11 evaluation measures, the nine repositories, preprocessing and model selection. The example files, predictions and review curve are fictional. The example uses a probability threshold of 0.5 and ranks files by probability per line.
+
+Slide 14 compares the published results. Select a context and **All measures** to explore Table 4. For Table 7, select **Cross-version**, a count measure and a file subset. Rankscore summarizes relative performance. A win counts one dataset with a significant improvement over Code after Bonferroni correction and an absolute Cliff’s delta of at least 0.33. Slide 15 answers the three research questions using Table 8.
+
+For printable slides, open [English](http://localhost:3000/?print=en) or [Persian](http://localhost:3000/?print=fa) on the local server and print to PDF with browser headers and footers disabled. The transcript export remains separate.
 
 ## 🔗 Links
 
@@ -17,7 +21,7 @@ The summary adapts Table 8. The interactive chart uses the cost-effectiveness (C
 - 🌐 Bilingual English / Persian (فارسی) with automatic RTL support
 - 🎛️ Keyboard-driven classroom navigation
 - 🗒️ Presenter notes drawer
-- 🗺️ 10-slide overview grid
+- 🗺️ 15-slide overview grid
 - 📄 Slide-by-slide transcript modal with PDF export
 - 🌙 Light / dark theme and fullscreen mode
 - 🕸️ Interactive dependency-network visuals
@@ -29,7 +33,7 @@ The summary adapts Table 8. The interactive chart uses the cost-effectiveness (C
 | `←` / `→` or `Space` | ⬅️➡️ Navigate slides |
 | `L` | 🌐 Switch instantly between English and Persian (فارسی) |
 | `N` | 🗒️ Toggle Speaker Notes |
-| `O` | 🗺️ Open 10-slide Overview Grid |
+| `O` | 🗺️ Open 15-slide Overview Grid |
 | `T` | 📄 Open Transcript & PDF Export |
 | `Esc` | ✖️ Close open overlays |
 

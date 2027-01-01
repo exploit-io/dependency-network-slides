@@ -1,0 +1,62 @@
+// Gong et al., Table 4 (all tasks) and Table 7 (cross-version count subgroups).
+// Each pair is [rankscore, datasets outperforming code]. Code is the baseline.
+export const families = ['Code', 'SNA', 'EN', 'GN', 'SM', 'COM'] as const;
+export const results = {
+  within: {
+    R2: { Code: [0.60, null], SNA: [0.20, 2], EN: [0.40, 0], GN: [0.80, 9], SM: [0.00, 1], COM: [1.00, 11] },
+    RMSE: { Code: [0.60, null], SNA: [0.40, 3], EN: [0.00, 0], GN: [0.20, 1], SM: [1.00, 10], COM: [0.80, 7] },
+    Spearman: { Code: [0.60, null], SNA: [0.20, 3], EN: [0.00, 0], GN: [0.20, 1], SM: [1.00, 8], COM: [0.80, 6] },
+    MAE: { Code: [0.40, null], SNA: [0.20, 7], EN: [0.00, 4], GN: [0.60, 6], SM: [1.00, 13], COM: [0.80, 10] },
+    AUC: { Code: [0.60, null], SNA: [0.40, 4], EN: [0.00, 0], GN: [0.20, 4], SM: [1.00, 19], COM: [0.80, 17] },
+    MCC: { Code: [0.40, null], SNA: [0.60, 7], EN: [0.00, 3], GN: [0.20, 5], SM: [1.00, 16], COM: [0.80, 14] },
+    Recall: { Code: [0.20, null], SNA: [0.40, 9], EN: [0.00, 7], GN: [0.60, 9], SM: [1.00, 15], COM: [0.80, 12] },
+    Brier: { Code: [0.60, null], SNA: [0.40, 5], EN: [0.00, 1], GN: [0.20, 3], SM: [0.80, 11], COM: [1.00, 13] },
+    Precision: { Code: [0.60, null], SNA: [0.40, 3], EN: [0.00, 0], GN: [0.20, 2], SM: [0.80, 9], COM: [1.00, 11] },
+    ER: { Code: [0.00, null], SNA: [1.00, 21], EN: [0.80, 18], GN: [0.40, 15], SM: [0.20, 10], COM: [0.60, 16] },
+    CE: { Code: [0.00, null], SNA: [1.00, 21], EN: [0.80, 19], GN: [0.60, 18], SM: [0.20, 14], COM: [0.40, 16] },
+  },
+  versions: {
+    R2: { Code: [0.50, null], SNA: [0.00, 4], EN: [0.50, 7], GN: [0.00, 4], SM: [0.00, 2], COM: [0.50, 12] },
+    RMSE: { Code: [1.00, null], SNA: [0.50, 5], EN: [1.00, 7], GN: [0.50, 2], SM: [1.00, 7], COM: [1.00, 7] },
+    Spearman: { Code: [0.50, null], SNA: [0.00, 1], EN: [0.00, 2], GN: [0.00, 4], SM: [0.50, 5], COM: [0.50, 7] },
+    MAE: { Code: [1.00, null], SNA: [0.33, 0], EN: [0.67, 1], GN: [0.33, 0], SM: [0.67, 1], COM: [0.67, 5] },
+    AUC: { Code: [0.50, null], SNA: [0.00, 2], EN: [0.00, 3], GN: [0.00, 3], SM: [0.50, 9], COM: [0.50, 10] },
+    MCC: { Code: [0.50, null], SNA: [0.50, 7], EN: [0.00, 4], GN: [0.50, 5], SM: [0.50, 8], COM: [0.50, 8] },
+    Recall: { Code: [0.50, null], SNA: [0.00, 4], EN: [0.50, 3], GN: [0.00, 1], SM: [0.50, 6], COM: [0.50, 4] },
+    Brier: { Code: [0.50, null], SNA: [0.50, 9], EN: [0.50, 8], GN: [0.50, 6], SM: [1.00, 15], COM: [0.50, 15] },
+    Precision: { Code: [0.00, null], SNA: [0.50, 13], EN: [0.00, 4], GN: [0.50, 17], SM: [0.50, 12], COM: [0.00, 10] },
+    ER: { Code: [0.00, null], SNA: [0.00, 6], EN: [0.50, 10], GN: [0.00, 7], SM: [0.00, 7], COM: [0.50, 11] },
+    CE: { Code: [0.00, null], SNA: [0.00, 5], EN: [0.50, 8], GN: [0.00, 6], SM: [0.00, 4], COM: [0.00, 6] },
+  },
+  projects: {
+    R2: { Code: [0.50, null], SNA: [0.50, 0], EN: [0.00, 0], GN: [0.50, 0], SM: [0.50, 0], COM: [0.50, 1] },
+    RMSE: { Code: [1.00, null], SNA: [0.50, 0], EN: [0.50, 0], GN: [0.50, 0], SM: [1.00, 0], COM: [0.50, 1] },
+    Spearman: { Code: [0.50, null], SNA: [0.00, 4], EN: [0.00, 4], GN: [0.50, 3], SM: [0.50, 3], COM: [0.00, 1] },
+    MAE: { Code: [1.00, null], SNA: [0.50, 3], EN: [1.00, 3], GN: [1.00, 1], SM: [0.50, 0], COM: [1.00, 2] },
+    AUC: { Code: [0.50, null], SNA: [0.00, 0], EN: [0.00, 1], GN: [0.50, 10], SM: [0.00, 0], COM: [0.50, 2] },
+    MCC: { Code: [0.50, null], SNA: [0.00, 0], EN: [0.50, 4], GN: [0.00, 0], SM: [0.50, 4], COM: [0.50, 4] },
+    Recall: { Code: [0.67, null], SNA: [0.33, 0], EN: [0.33, 1], GN: [0.33, 0], SM: [0.67, 3], COM: [0.67, 2] },
+    Brier: { Code: [0.33, null], SNA: [0.67, 12], EN: [0.67, 6], GN: [1.00, 24], SM: [0.33, 0], COM: [0.67, 5] },
+    Precision: { Code: [0.00, null], SNA: [0.00, 10], EN: [0.50, 13], GN: [0.50, 19], SM: [0.00, 0], COM: [0.00, 4] },
+    ER: { Code: [0.00, null], SNA: [0.50, 12], EN: [0.50, 14], GN: [0.50, 16], SM: [0.00, 1], COM: [0.00, 7] },
+    CE: { Code: [0.00, null], SNA: [0.00, 2], EN: [0.00, 1], GN: [0.50, 10], SM: [0.00, 0], COM: [0.00, 2] },
+  },
+  unchanged: {
+    R2: { Code: [0.50, null], SNA: [0.00, 1], EN: [0.00, 2], GN: [0.00, 2], SM: [0.00, 1], COM: [0.50, 7] },
+    RMSE: { Code: [1.00, null], SNA: [0.50, 1], EN: [0.50, 1], GN: [0.50, 1], SM: [1.00, 2], COM: [1.00, 4] },
+    Spearman: { Code: [0.50, null], SNA: [0.00, 1], EN: [0.00, 1], GN: [0.00, 1], SM: [0.50, 2], COM: [0.50, 5] },
+    MAE: { Code: [1.00, null], SNA: [0.33, 0], EN: [0.67, 0], GN: [0.33, 0], SM: [0.67, 0], COM: [0.67, 3] },
+  },
+  changed: {
+    R2: { Code: [0.33, null], SNA: [0.33, 11], EN: [0.67, 18], GN: [0.67, 21], SM: [0.00, 1], COM: [0.67, 21] },
+    RMSE: { Code: [0.50, null], SNA: [1.00, 19], EN: [1.00, 17], GN: [1.00, 20], SM: [1.00, 19], COM: [1.00, 14] },
+    Spearman: { Code: [0.00, null], SNA: [0.50, 16], EN: [0.50, 18], GN: [0.50, 18], SM: [0.00, 6], COM: [0.00, 8] },
+    MAE: { Code: [0.50, null], SNA: [1.00, 18], EN: [1.00, 20], GN: [1.00, 18], SM: [0.50, 8], COM: [0.50, 6] },
+  },
+  newFiles: {
+    R2: { Code: [0.50, null], SNA: [0.00, 3], EN: [0.50, 12], GN: [0.50, 13], SM: [0.00, 4], COM: [0.50, 15] },
+    RMSE: { Code: [1.00, null], SNA: [1.00, 8], EN: [1.00, 7], GN: [1.00, 7], SM: [1.00, 10], COM: [1.00, 10] },
+    Spearman: { Code: [1.00, null], SNA: [1.00, 5], EN: [1.00, 5], GN: [1.00, 8], SM: [1.00, 8], COM: [1.00, 8] },
+    MAE: { Code: [1.00, null], SNA: [0.50, 4], EN: [1.00, 8], GN: [0.50, 4], SM: [0.50, 6], COM: [1.00, 10] },
+  },
+} as const;

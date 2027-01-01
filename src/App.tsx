@@ -17,16 +17,35 @@ import {
 } from 'lucide-react';
 import { Lang, SLIDES_META, UI_STRINGS } from './data/deck';
 import { TranscriptModal } from './components/TranscriptModal';
-import { Cover, FileMetrics, Tasks } from './components/slides/Study';
-import { EgoNetwork, Betweenness, MetricFamilies } from './components/slides/Networks';
-import { Training, MainResult, ReviewChart, Takeaway } from './components/slides/Findings';
+import { Cover, Workflow, Questions, Related } from './components/slides/Study';
+import { CodeMetrics, NetworkMetrics, Combined } from './components/slides/Networks';
+import { Tasks, Contexts, Evaluation, Experiment, DataRows, Algorithms } from './components/slides/Methods';
+import { Analysis } from './components/slides/Analysis';
+import { Answers } from './components/slides/Findings';
 
-const slides = [Cover, FileMetrics, EgoNetwork, Betweenness, MetricFamilies, Tasks, Training, MainResult, ReviewChart, Takeaway];
+const slides = [
+  Cover, Workflow, Questions, Related, CodeMetrics, NetworkMetrics, Combined,
+  Tasks, Contexts, Evaluation, Experiment, DataRows, Algorithms, Analysis, Answers,
+];
+
+function SlideBody({ index, lang, onStart }: { index: number; lang: Lang; onStart: () => void }) {
+  const Slide = slides[index];
+  const meta = SLIDES_META[index];
+  return <>
+    {index > 0 && <>
+      <div className="folio"><span>{meta.shortTitle[lang]}</span><bdi dir="ltr">{meta.source}</bdi></div>
+      <h2 className="font-display">{meta.title[lang]}</h2>
+    </>}
+    <Slide lang={lang} onStart={onStart} />
+  </>;
+}
+
+const printLang = new URLSearchParams(location.search).get('print');
 
 export default function App() {
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [direction, setDirection] = useState<number>(1);
-  const [lang, setLang] = useState<Lang>('fa');
+  const [lang, setLang] = useState<Lang>(printLang === 'en' ? 'en' : 'fa');
   const [isDark, setIsDark] = useState<boolean>(false);
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [showOverview, setShowOverview] = useState<boolean>(false);
@@ -35,7 +54,7 @@ export default function App() {
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
-  const totalSlides = SLIDES_META.length;
+  const totalSlides = slides.length;
   const currentMeta = SLIDES_META[slideIndex];
   const isFa = lang === 'fa';
 
@@ -113,7 +132,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
       if (e.key === 'Escape') {
         setShowOverview(false);
@@ -121,7 +140,7 @@ export default function App() {
         setShowTranscript(false);
         return;
       }
-      if (showOverview || showTranscript) return;
+      if (showOverview || showTranscript || e.altKey || e.ctrlKey || e.metaKey) return;
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -151,25 +170,37 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isFa, nextSlide, prevSlide, showOverview, showTranscript, toggleLanguage]);
 
-  const Slide = slides[slideIndex];
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slideIndex]);
 
+  if (printLang === 'en' || printLang === 'fa') {
+    return <main className="print-deck">
+      {SLIDES_META.map((meta, index) => <article key={meta.id} className="slide">
+        <SlideBody index={index} lang={lang} onStart={nextSlide} />
+        <small dir="ltr">Gong et al. · IEEE TSE · 10.1109/TSE.2021.3131950 &nbsp; / &nbsp; {meta.id} of {totalSlides}</small>
+      </article>)}
+    </main>;
+  }
+
   const slideOffset = isFa ? -direction * 28 : direction * 28;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="viewer min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Top Bar — Strict 3-Zone Contract */}
-      <header className="sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 bg-white dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-2">
           {/* Zone 1: Single-line Brand Title */}
           <button
             type="button"
             onClick={() => goToSlide(0)}
             className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
           >
-            {UI_STRINGS.brand[lang]}
+            <svg className="inline-block me-2" width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4 5L12 12 4 19M12 12L20 5V19Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              {[[4,5],[4,19],[12,12],[20,5],[20,19]].map(([x,y]) => <circle key={x+'-'+y} cx={x} cy={y} r={x===12?3.5:2.5} />)}
+            </svg>{UI_STRINGS.brand[lang]}
           </button>
 
           {/* Zone 2: 4 Clean Single-Line Section Jump Links */}
@@ -183,7 +214,7 @@ export default function App() {
                   onClick={() => goToSlide(SLIDES_META.findIndex(slide => slide.section === sec))}
                   className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'border-teal-600 dark:border-teal-400 text-slate-900 dark:text-white'
+                      ? 'border-slate-900 dark:border-slate-100 text-slate-900 dark:text-white'
                       : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -221,7 +252,7 @@ export default function App() {
       </header>
 
       {/* Main Slide Canvas */}
-      <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 py-2.5 sm:py-6 overflow-x-hidden">
+      <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 py-2.5 sm:py-4">
         {/* Animated Slide Body */}
         <div className="flex-1 flex flex-col justify-center">
           <AnimatePresence mode="wait" initial={false}>
@@ -234,10 +265,7 @@ export default function App() {
               className="slide"
             >
               {/* Slide Header (Slides 2..10) — now follows deck length */}
-              {slideIndex > 0 && (
-                <h2 className="font-display">{currentMeta.title[lang]}</h2>
-              )}
-              <Slide lang={lang} onStart={nextSlide} />
+              <SlideBody index={slideIndex} lang={lang} onStart={nextSlide} />
             </motion.article>
           </AnimatePresence>
         </div>
@@ -274,14 +302,14 @@ export default function App() {
       </main>
 
       {/* Bottom Presentation Control Bar */}
-      <footer className="sticky bottom-0 z-20 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
+      <footer className="sticky bottom-0 z-20 bg-white dark:bg-slate-950/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-1 sm:gap-4">
           {/* Slide Progress Strip */}
           <div className="flex items-center gap-3">
             <span dir="ltr" className="font-mono-data text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums whitespace-nowrap">
               {String(slideIndex + 1).padStart(2, '0')} / {totalSlides}
             </span>
-            <div className="hidden sm:flex items-center gap-1" role="tablist" aria-label="Slide selector">
+            <div className="hidden lg:flex items-center gap-1" role="tablist" aria-label="Slide selector">
               {SLIDES_META.map((s, idx) => (
                 <button
                   key={s.id}
@@ -291,7 +319,7 @@ export default function App() {
                   aria-label={`Slide ${s.id}: ${s.shortTitle[lang]}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     idx === slideIndex
-                      ? 'w-6 bg-teal-600 dark:bg-teal-400'
+                      ? 'w-6 bg-slate-900 dark:bg-white'
                       : idx < slideIndex
                       ? 'w-2.5 bg-slate-400 dark:bg-slate-600 hover:bg-slate-500'
                       : 'w-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-400'
@@ -316,7 +344,7 @@ export default function App() {
               type="button"
               onClick={nextSlide}
               disabled={slideIndex === totalSlides - 1}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 dark:bg-teal-400 text-white dark:text-slate-950 text-xs font-semibold hover:bg-teal-700 dark:hover:bg-teal-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold hover:bg-slate-700 dark:hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span className="sr-only md:not-sr-only">{UI_STRINGS.controls.next[lang]}</span>
               {isFa ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}

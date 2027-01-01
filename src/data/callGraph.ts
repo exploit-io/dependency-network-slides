@@ -6,7 +6,7 @@ export const positions = {
   Bank: [125, 364], Store: [395, 364],
 } as const;
 
-type FileName = keyof typeof positions;
+export type FileName = keyof typeof positions;
 type Call = { from: FileName; to: FileName; path: string };
 const files = Object.keys(positions) as FileName[];
 const calls: Call[] = [
@@ -63,7 +63,24 @@ function analyze(edges: Call[]) {
       }
     }
   }
-  return { files, edges, neighbors, incoming, outgoing, ties, possible, betweenness };
+  // Remove the ego and ignore edge directions to count weakly connected groups.
+  const remaining = new Set(neighbors);
+  const groups: FileName[][] = [];
+  for (const start of remaining) {
+    const group = [start];
+    remaining.delete(start);
+    for (const node of group) {
+      for (const { from, to } of edges) {
+        if (node !== from && node !== to) continue;
+        const next = node === from ? to : from;
+        if (remaining.delete(next)) group.push(next);
+      }
+    }
+    groups.push(group);
+  }
+
+  const fromWeb = shortestPaths(edges, 'Web');
+  return { files, edges, neighbors, incoming, outgoing, ties, possible, betweenness, groups, fromWeb };
 }
 
 export const original = analyze(calls);
